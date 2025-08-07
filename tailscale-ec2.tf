@@ -6,6 +6,13 @@ resource "aws_instance" "tailscale_instance" {
   key_name                    = aws_key_pair.aws_ec2_key.key_name
   associate_public_ip_address = true
   source_dest_check           = false
+
+  user_data = base64encode(<<-EOF
+    #!/bin/bash
+    sudo tailscale up --authkey=${var.tailscale_key} --accept-routes --advertise-routes=${var.vpc_cidr_range}
+  EOF
+  )
+
   lifecycle {
     create_before_destroy = true
   }
