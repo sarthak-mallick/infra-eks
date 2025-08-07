@@ -8,8 +8,8 @@ resource "aws_eks_cluster" "eks_cluster" {
     subnet_ids              = concat(aws_subnet.public_subnet[*].id, aws_subnet.private_subnet[*].id)
     security_group_ids      = [aws_security_group.eks_cluster_sg.id]
     endpoint_private_access = true
-    endpoint_public_access  = true
-    public_access_cidrs     = ["0.0.0.0/0"] # Restrict this in production
+    endpoint_public_access  = false
+    # public_access_cidrs     = ["0.0.0.0/0"]
   }
 
   # Enable logging
