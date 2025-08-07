@@ -56,3 +56,23 @@ variable "node_min_size" {
   type        = number
   default     = 1
 }
+
+variable "ec2_key_name" {
+  description = "AWS EC2 key name"
+  type        = string
+}
+
+variable "ec2_key_file" {
+  description = "AWS EC2 key file"
+  type        = string
+}
+
+variable "ami_id" {
+  description = "ID of the created AMI"
+  type        = string
+}
+
+variable "ec2_instance_type" {
+  description = "EC2 instance type"
+  type        = string
+}
