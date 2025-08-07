@@ -76,3 +76,9 @@ variable "ec2_instance_type" {
   description = "EC2 instance type"
   type        = string
 }
+
+variable "tailscale_key" {
+  description = "Tailscale authorization key"
+  type        = string
+  sensitive   = true
+}
